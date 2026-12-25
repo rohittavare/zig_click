@@ -20,7 +20,7 @@ pub const Context = context.Context;
 pub const testing = cli_runner;
 
 pub const Types = types.Type;
-pub const hintedType = types.hintedType;
+pub const HintedType = types.hintedType;
 
 test {
     _ = @import("cli_runner.zig");
