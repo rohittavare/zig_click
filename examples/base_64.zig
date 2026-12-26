@@ -2,7 +2,7 @@ const std = @import("std");
 const click = @import("zig_click");
 
 const encode = click.Command("encode", "encode a string in base 64 encoding")
-    .argument(click.hintedType([]const u8, "PLAINTEXT"), "text to encode. otherwise reads from stdin", .{})
+    .argument(click.HintedType([]const u8, "PLAINTEXT"), "text to encode. otherwise reads from stdin", .{})
     .handler(encode_handler);
 fn encode_handler(ctx: click.Context, plaintext: []const u8) !void {
     const b64: Base64 = .init();
@@ -13,7 +13,7 @@ fn encode_handler(ctx: click.Context, plaintext: []const u8) !void {
 }
 
 const decode = click.Command("decode", "decode a base 64 encoded string")
-    .argument(click.hintedType([]const u8, "CIPHERTEXT"), "text to decode. otherwise reads from stdin", .{})
+    .argument(click.HintedType([]const u8, "CIPHERTEXT"), "text to decode. otherwise reads from stdin", .{})
     .handler(decode_handler);
 fn decode_handler(ctx: click.Context, ciphertext: []const u8) !void {
     const b64: Base64 = .init();

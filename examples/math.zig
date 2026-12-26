@@ -4,8 +4,8 @@ const zig_click = @import("zig_click");
 // commands and arguments support help strings
 const sub_cmd = zig_click.Command("subtract", "subtraction with two integers")
     // customize type hints for the help page
-    .argument(zig_click.hintedType(i32, "MINUEND"), "the number to subtract from", .{})
-    .argument(zig_click.hintedType(i32, "SUBTRAHEND"), "the amount to subtract", .{})
+    .argument(zig_click.HintedType(i32, "MINUEND"), "the number to subtract from", .{})
+    .argument(zig_click.HintedType(i32, "SUBTRAHEND"), "the amount to subtract", .{})
     .handler(sub);
 fn sub(ctx: zig_click.Context, minuend: i32, subtrahend: i32) !void {
     // memory & I/O are done through the context object
